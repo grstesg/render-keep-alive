@@ -1,16 +1,13 @@
 name: Keep Render Awake (Plano B)
 
-# PLANO B - DESATIVADO por padrao.
-# Enquanto so o "workflow_dispatch" estiver ativo, este workflow NAO roda sozinho.
-# Da para rodar manualmente em: Actions > Keep Render Awake (Plano B) > Run workflow.
-#
-# Para ATIVAR o agendamento automatico (a cada 10 min, das 07h00 as 00h59 de Brasilia),
-# descomente as DUAS linhas de "schedule" abaixo e faca commit.
+# Mantem os backends do Render acordados durante o dia (redundancia com o cron-job.org).
+# Roda a cada 10 min das 07h00 as 00h59 de Brasilia; dorme da 01h00 as 06h59.
+# Para PAUSAR, comente (coloque #) nas duas linhas do "schedule" abaixo.
 
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: '*/10 10-23,0-3 * * *'   # minuto/hora em UTC; 10-23 e 0-3 UTC = 07:00-00:59 America/Sao_Paulo
+  schedule:
+    - cron: '*/10 10-23,0-3 * * *'   # minuto/hora em UTC; 10-23 e 0-3 UTC = 07:00-00:59 America/Sao_Paulo
 
 jobs:
   ping:
