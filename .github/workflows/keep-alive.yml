@@ -1,0 +1,23 @@
+name: Keep Render Awake (Plano B)
+
+# PLANO B - DESATIVADO por padrao.
+# Enquanto so o "workflow_dispatch" estiver ativo, este workflow NAO roda sozinho.
+# Da para rodar manualmente em: Actions > Keep Render Awake (Plano B) > Run workflow.
+#
+# Para ATIVAR o agendamento automatico (a cada 10 min, das 07h00 as 00h59 de Brasilia),
+# descomente as DUAS linhas de "schedule" abaixo e faca commit.
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '*/10 10-23,0-3 * * *'   # minuto/hora em UTC; 10-23 e 0-3 UTC = 07:00-00:59 America/Sao_Paulo
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Clube Show backend
+        run: curl -sS -m 30 -o /dev/null -w 'Clube Show -> %{http_code}\n' https://clube-show-backend-ksiq.onrender.com/api/health || true
+
+      - name: Ping Muringa backend
+        run: curl -sS -m 30 -o /dev/null -w 'Muringa -> %{http_code}\n' https://muringa-backend.onrender.com/health || true
